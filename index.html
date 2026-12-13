@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f111d" />
+    <meta
+      name="description"
+      content="V!BE — a personal music corner for lyric-by-heart people. Browse tracks, build playlists and play Lyric Attack."
+    />
+    <title>V!BE — Your Niche Music Space</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230f111d%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-family=%27Impact,sans-serif%27 text-anchor=%27middle%27 fill=%27%23e58fe6%27%3EV!%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="extra-style.css" />
+    <link rel="stylesheet" href="karaoke.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <div class="site-shell">
+      <aside class="sidebar">
+        <a class="brand" aria-label="Vibe home"><span>V!</span><span>B</span><span>E</span></a>
+        <nav id="mainNav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="home"><b>01</b><span>HOME</span></button>
+          <button class="nav-link" data-page="crates">
+            <b>02</b><span>TRACKS<small>browse & search</small></span>
+          </button>
+          <button class="nav-link" data-page="library">
+            <b>03</b><span>LIBRARY<small>liked & playlists</small></span>
+          </button>
+          <button class="nav-link" data-page="profile">
+            <b>04</b><span>MY PROFILE<small>curated taste</small></span>
+          </button>
+          <button class="nav-link" data-page="lyric">
+            <b>05</b><span>LYRIC ATTACK<small>lyric game</small></span>
+          </button>
+          <button class="nav-link" data-page="about"><b>06</b><span>ABOUT</span></button>
+          <button class="nav-link" data-page="karaoke"><b>07</b><span>KARAOKE STUDIO</span></button>
+        </nav>
+        <div class="sidebar-note">GREAT TASTE,<br />SONGS TO VIBE FOR.</div>
+      </aside>
+
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <header class="topline">
+          <div class="topline-actions">
+            <button
+              class="icon-btn"
+              id="searchJump"
+              title="Search the tracks ( / )"
+              aria-label="Search the tracks"
+            >
+              ⌕
+            </button>
+            <button
+              class="icon-btn"
+              id="shortcutsBtn"
+              title="Keyboard shortcuts ( ? )"
+              aria-label="Keyboard shortcuts"
+            >
+              ?
+            </button>
+            <span class="daily-streak" title="Your daily V!BE visit streak"
+              >🔥 <b id="dailyStreakTop">1</b> DAY STREAK</span
+            >
+            <span class="heart-count">♥ <b id="likeCount">0</b></span>
+            <button class="auth-top-btn" id="openLogin">LOG IN</button>
+            <button class="auth-top-btn auth-top-primary" id="openSignup">SIGN UP ↗</button>
+            <span class="signed-in-label" id="signedInLabel" hidden></span>
+            <button class="auth-top-btn" id="logoutBtn" hidden>LOG OUT</button>
+          </div>
+        </header>
+
+        <section class="page active" id="page-home">
+          <section class="hero" aria-label="Welcome hero">
+            <div class="hero-copy">
+              <div class="vp-greet" id="vpGreet" aria-live="polite"></div>
+              <div class="eyebrow">A PERSONAL WEBSITE FOR DISCERNING MUSIC LOVERS</div>
+              <h1>PLAY YOUR<br /><em>FAVORITE</em><br />ON LOOP</h1>
+              <p>A music corner for the melophilic, know the lyrics-by-heart people.</p>
+              <div class="hero-actions">
+                <button class="btn pink" data-go="crates">EXPLORE ↗</button>
+                <button class="btn lime" data-go="lyric">TAKE THE LYRIC TEST ↗</button>
+              </div>
+              <div class="quick-mix" aria-label="Quick play">
+                <button class="chip-btn" data-quick="shuffle">🔀 SHUFFLE ALL</button>
+                <button class="chip-btn" data-quick="liked">♥ PLAY LIKED</button>
+                <button class="chip-btn" data-quick="surprise">🎲 SURPRISE ME</button>
+              </div>
+            </div>
+            <div class="record-wrap">
+              <div
+                class="record"
+                id="vinyl-record"
+                role="button"
+                tabindex="0"
+                aria-label="Play or pause"
+                title="Click to play / pause"
+              >
+                <img class="record-disc-img" src="assets/vinyl-disc.png" alt="Vinyl record" />
+                <img
+                  class="record-center-art"
+                  id="vinyl-center-art"
+                  src="assets/raining-in-manila.jpg"
+                  alt="Selected song cover"
+                />
+                <span class="record-spindle"></span>
+              </div>
+              <div class="side-a">PLAYING NOW</div>
+            </div>
+          </section>
+
+          <section class="feature-grid" aria-label="Quick navigation">
+            <button class="feature-card mint" data-go="profile">
+              <span>01 / PERSONAL</span><strong>MY PROFILE</strong>
+            </button>
+            <button class="feature-card lime" data-go="lyric">
+              <span>02 / CHALLENGE</span><strong>LYRIC ATTACK</strong>
+            </button>
+            <button class="feature-card hot" data-go="crates">
+              <span>03 / DISCOVER</span><strong>TRACKS</strong>
+            </button>
+            <button class="feature-card pale" data-go="profile">
+              <span>04 / PERSONAL</span><strong>YOUR PROFILE</strong>
+            </button>
+            <button class="feature-card karaoke-feature" data-go="karaoke">
+              <span>05 / TAKE THE MIC</span><strong>KARAOKE STUDIO ↗</strong>
+            </button>
+          </section>
+
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track" id="marqueeTrack"></div>
+          </div>
+
+          <section class="totd" id="totd" aria-label="Track of the day"></section>
+
+          <section class="daily-card" aria-label="Daily listening streak">
+            <div class="daily-card-copy">
+              <span class="eyebrow">DAILY LOCK IN</span>
+              <h2><span id="dailyStreakHome">1</span> DAY STREAK <i>🔥</i></h2>
+              <p>Come back tomorrow to keep the fire lit.</p>
+            </div>
+            <div class="week-dots" id="weekDots" aria-label="Last seven days activity"></div>
+          </section>
+
+          <section class="home-crates-preview" aria-label="Fresh from the crates">
+            <div class="section-heading">
+              <h2>FRESH FROM STUDIO</h2>
+              <button class="text-link" data-go="crates">VIEW ALL TRACKS ↗</button>
+            </div>
+            <div class="album-row" id="homeAlbums"></div>
+          </section>
+          <section class="home-crates-preview home-extra">
+            <div class="section-heading">
+              <h2 id="jumpBackTitle">JUMP BACK IN</h2>
+              <button class="text-link" data-go="library">OPEN LIBRARY ↗</button>
+            </div>
+            <div class="album-row" id="jumpBackAlbums"></div>
+          </section>
+          <section class="home-crates-preview home-extra">
+            <div class="section-heading">
+              <h2>BECAUSE YOU LIKE OPM</h2>
+              <button class="text-link" data-go="crates">DISCOVER MORE ↗</button>
+            </div>
+            <div class="album-row" id="opmAlbums"></div>
+          </section>
+          <section class="home-crates-preview home-extra">
+            <div class="section-heading">
+              <h2>YOUR TOP FIVE</h2>
+              <button class="text-link" data-go="profile">EDIT YOUR TASTE ↗</button>
+            </div>
+            <div class="album-row" id="homeFiveAlbums"></div>
+          </section>
+        </section>
+
+        <section class="page karaoke-page" id="page-karaoke">
+          <section class="page-heading karaoke-heading">
+            <div>
+              <div class="eyebrow">SIDE B / YOUR ROOM, YOUR RULES</div>
+              <h1 class="cutout-title">KARAOKE <em>STUDIO</em></h1>
+              <p class="subtitle">PICK YOUR TRACK. TAKE THE MIC. MAKE IT YOUR STAGE.</p>
+            </div>
+            <div class="karaoke-stamp">V!<small>LIVE SESSION</small></div>
+          </section>
+          <section class="karaoke-crate" aria-label="Choose a karaoke song">
+            <div class="karaoke-crate-heading">
+              <div>
+                <span class="eyebrow">THE V!BE SONGBOOK</span>
+                <h2>CHOOSE YOUR <em>TRACK</em></h2>
+              </div>
+              <span class="karaoke-crate-note">SELECT A COVER TO LOAD YOUR SESSION ↘</span>
+            </div>
+            <div class="karaoke-track-grid" id="karaokeTrackGrid"></div>
+          </section>
+          <section class="karaoke-layout">
+            <div class="karaoke-main">
+              <div class="karaoke-stage">
+                <div class="karaoke-stage-top">
+                  <span>NOW ON THE MIC</span><span class="karaoke-live-dot">● LOCAL SESSION</span>
+                </div>
+                <div class="karaoke-now-track">
+                  <div class="karaoke-song-art">
+                    <img id="karaokeCover" src="assets/eraserheads.jpg" alt="Selected song cover" />
+                  </div>
+                  <div class="karaoke-song-info">
+                    <span class="eyebrow">SELECTED TRACK / READY WHEN YOU ARE</span>
+                    <h2 id="karaokeTitle">Choose a song</h2>
+                    <p id="karaokeArtist">Your karaoke session starts here.</p>
+                  </div>
+                </div>
+                <div class="karaoke-lyrics-wrap">
+                  <div class="karaoke-lyrics-label">
+                    YOUR LYRICS <span>EDITABLE / SAVED ON THIS DEVICE</span>
+                  </div>
+                  <textarea
+                    id="karaokeLyrics"
+                    spellcheck="false"
+                    placeholder="Add your lyrics here. Use line breaks to make each line easy to follow..."
+                  ></textarea>
+                </div>
+                <div class="karaoke-player-controls">
+                  <button
+                    class="karaoke-transport"
+                    id="karaokePlay"
+                    type="button"
+                    aria-label="Play audio"
+                  >
+                    ▶
+                  </button>
+                  <div class="karaoke-timeline">
+                    <div class="karaoke-time-row">
+                      <span id="karaokeCurrentTime">0:00</span
+                      ><span id="karaokeDuration">0:00</span>
+                    </div>
+                    <input
+                      id="karaokeSeek"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="0"
+                      aria-label="Seek audio"
+                    />
+                  </div>
+                </div>
+                <div class="karaoke-status" id="karaokeStatus" role="status">
+                  Add an audio file to begin. Your files stay on this device.
+                </div>
+              </div>
+            </div>
+            <aside class="karaoke-side">
+              <div class="karaoke-side-block karaoke-select-block">
+                <div class="eyebrow">01 / YOUR SELECTION</div>
+                <h3>THE TRACK DECK</h3>
+                <select id="karaokeTrackSelect" aria-label="Choose a song"></select>
+                <p class="karaoke-help">Pick a cover above or use this list to switch songs.</p>
+              </div>
+              <div class="karaoke-side-block">
+                <div class="eyebrow">02 / LOAD YOUR AUDIO</div>
+                <h3>BRING THE SOUND</h3>
+                <label class="karaoke-upload" for="karaokeVocalFile"
+                  ><span>＋</span><b>Original / vocal audio</b
+                  ><small>MP3, WAV, or M4A</small></label
+                ><input class="karaoke-file" id="karaokeVocalFile" type="file" accept="audio/*" />
+                <label class="karaoke-upload karaoke-upload-alt" for="karaokeInstrumentalFile"
+                  ><span>＋</span><b>Instrumental version</b
+                  ><small>Optional backing track</small></label
+                ><input
+                  class="karaoke-file"
+                  id="karaokeInstrumentalFile"
+                  type="file"
+                  accept="audio/*"
+                />
+                <button
+                  class="karaoke-mode-toggle"
+                  id="karaokeInstrumentalToggle"
+                  type="button"
+                  aria-pressed="false"
+                  disabled
+                >
+                  <span>INSTRUMENTAL MODE</span><b>OFF</b>
+                </button>
+                <p class="karaoke-help">
+                  Instrumental mode becomes available after you load an instrumental file. V!BE does
+                  not remove vocals automatically.
+                </p>
+              </div>
+              <div class="karaoke-side-block karaoke-tip">
+                <span class="eyebrow">03 / MAKE IT YOURS</span>
+                <h3>SMALL ROOM. BIG VOCALS.</h3>
+                <p>
+                  Your lyrics save per song on this browser. Load your own audio, then sing along.
+                </p>
+                <button class="text-link" id="karaokeClearLyrics" type="button">
+                  CLEAR LYRICS ↗
+                </button>
+              </div>
+            </aside>
+          </section>
+          <audio id="karaokeAudio" preload="metadata"></audio>
+        </section>
+
+        <section class="page" id="page-crates">
+          <section class="page-heading crates-page-heading">
+            <div>
+              <div class="eyebrow">BROWSE THROUGH GOOD STUFF</div>
+              <h1 class="cutout-title">ALL TRACKS</h1>
+              <p class="subtitle">ALL THE MUSIC YOU NEED TO HEAR.</p>
+            </div>
+            <div class="record-wrap crates-record-wrap">
+              <div class="record crates-record" id="crates-vinyl-record">
+                <img class="record-disc-img" src="assets/vinyl-disc.png" alt="Vinyl record" />
+                <img
+                  class="record-center-art"
+                  src="assets/raining-in-manila.jpg"
+                  alt="Selected song cover"
+                />
+                <span class="record-spindle"></span>
+              </div>
+              <div class="side-a">PLAYING NOW</div>
+            </div>
+          </section>
+
+          <section class="crate-controls" aria-label="Search and filter tracks">
+            <div class="search-row">
+              <input
+                id="crateSearch"
+                type="search"
+                placeholder="Search songs, artists, or genres..."
+                aria-label="Search tracks"
+              />
+              <span>⌕</span>
+            </div>
+            <div class="filters" id="filters">
+              <button class="filter active" data-filter="All">ALL</button>
+              <button class="filter" data-filter="Alt Rock">ALT ROCK</button>
+              <button class="filter" data-filter="Indie">INDIE</button>
+              <button class="filter" data-filter="OPM Pop">OPM POP</button>
+              <button class="filter" data-filter="Classic Pinoy">CLASSIC PINOY</button>
+              <button class="filter" data-filter="K-pop">K-POP</button>
+              <button class="filter" data-filter="Taylor Swift">TAYLOR SWIFT</button>
+            </div>
+            <div class="crate-genre-grid" aria-label="Browse by genre">
+              <button class="genre-tile genre-lime" data-browse-genre="Alt Rock">
+                ALT ROCK <span>↗</span>
+              </button>
+              <button class="genre-tile genre-pink" data-browse-genre="Indie">
+                INDIE <span>↗</span>
+              </button>
+              <button class="genre-tile genre-mint" data-browse-genre="OPM Pop">
+                OPM POP <span>↗</span>
+              </button>
+              <button class="genre-tile genre-lilac" data-browse-genre="Classic Pinoy">
+                CLASSIC PINOY <span>↗</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="crate-toolbar" aria-label="Sort and view options">
+            <span class="crate-count" id="crateCount" aria-live="polite">20 TRACKS</span>
+            <div class="crate-tools">
+              <button class="chip-btn" id="cratePlayAll" type="button">▶ PLAY ALL</button>
+              <button class="chip-btn" id="crateShuffle" type="button">🔀 SHUFFLE</button>
+              <label class="sort-label" for="crateSort">SORT</label>
+              <select id="crateSort" class="vp-select">
+                <option value="default">DEFAULT</option>
+                <option value="title">TITLE A–Z</option>
+                <option value="artist">ARTIST A–Z</option>
+                <option value="genre">GENRE</option>
+                <option value="liked">LIKED FIRST</option>
+                <option value="newest">NEWEST ADDED</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="View">
+                <button
+                  type="button"
+                  data-view="grid"
+                  class="active"
+                  aria-label="Grid view"
+                  title="Grid view"
+                >
+                  ▦
+                </button>
+                <button type="button" data-view="list" aria-label="List view" title="List view">
+                  ☰
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section class="crate-layout" aria-label="Track list and featured track">
+            <div class="album-grid" id="crateAlbums"></div>
+          </section>
+        </section>
+
+        <section class="page library-page" id="page-library">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
+              <h1 class="cutout-title">YOUR LIBRARY</h1>
+              <p class="subtitle">THE SONGS AND PLAYLISTS YOU KEEP CLOSE.</p>
+            </div>
+          </section>
+          <section class="library-feature">
+            <div class="library-heart">♥</div>
+            <div>
+              <span class="eyebrow">YOUR COLLECTION</span>
+              <h2>LIKED SONGS</h2>
+              <p id="likedSummary">0 songs you love.</p>
+            </div>
+            <button class="btn lime" data-library-filter="liked">OPEN LIKED SONGS ↗</button>
+          </section>
+          <div class="section-heading">
+            <h2>MADE BY YOU</h2>
+            <button class="text-link" id="createPlaylist">＋ NEW PLAYLIST</button>
+          </div>
+          <div class="playlist-grid" id="playlistGrid"></div>
+          <div class="section-heading library-track-heading">
+            <h2 id="libraryTrackTitle">LIKED SONGS</h2>
+            <button class="text-link" id="libraryBack">ALL PLAYLISTS</button>
+          </div>
+          <div class="library-tools" id="libraryTools" hidden>
+            <button class="chip-btn" id="libraryPlayAll" type="button">▶ PLAY</button>
+            <button class="chip-btn" id="libraryShuffle" type="button">🔀 SHUFFLE</button>
+            <span id="playlistOnly" class="playlist-only" hidden>
+              <button class="chip-btn" id="renamePlaylist" type="button">✎ RENAME</button>
+              <button class="chip-btn danger" id="deletePlaylist" type="button">🗑 DELETE</button>
+            </span>
+          </div>
+          <div class="album-grid" id="libraryTracks"></div>
+        </section>
+
+        <section class="page profile-page" id="page-profile">
+          <section class="profile-hero">
+            <div class="profile-avatar" aria-hidden="true">
+              <span id="profileAvatarInitial">V!</span><i>✦</i>
+            </div>
+            <div class="profile-hero-copy">
+              <h1 id="profileDisplayName">YOUR NAME</h1>
+              <p id="profileHeroBio">A little description that describes you.</p>
+              <div class="profile-meta">
+                <span><b id="profileSongCount">0</b> TOP TRACKS</span>
+                <span>•</span>
+                <span><b id="profileGenreCount">0</b> GENRES</span>
+                <span>•</span>
+                <span>🔥 <b id="profileDailyStreak">1</b> DAY STREAK</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="profile-toolbar">
+            <span class="eyebrow">YOUR MUSIC. YOUR RULES.</span>
+            <button
+              class="profile-settings-toggle"
+              id="shareVibe"
+              type="button"
+              title="Copy your top five to share"
+            >
+              ⧉<span>SHARE MY VIBE</span>
+            </button>
+            <button
+              class="profile-settings-toggle"
+              id="settingsToggle"
+              aria-expanded="false"
+              aria-controls="profileSettings"
+              title="Open theme settings"
+            >
+              ⚙<span>THEMES</span>
+            </button>
+          </div>
+
+          <section class="profile-panel profile-editor">
+            <div class="profile-panel-heading">
+              <div>
+                <span class="eyebrow">ABOUT YOU</span>
+                <h2>THE PERSON BEHIND THE CURATION</h2>
+              </div>
+              <span class="profile-symbol">✳</span>
+            </div>
+            <div class="profile-edit-grid">
+              <div>
+                <label for="profileName">DISPLAY NAME</label>
+                <input
+                  id="profileName"
+                  class="profile-input"
+                  maxlength="30"
+                  placeholder="What should we call you?"
+                />
+              </div>
+              <div>
+                <label for="profileBio">YOUR BIO</label>
+                <textarea
+                  id="profileBio"
+                  class="profile-input profile-textarea"
+                  maxlength="180"
+                  placeholder="Tell us a little about your musical personality..."
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="profile-panel genre-panel">
+            <div class="profile-panel-heading">
+              <div>
+                <span class="eyebrow">YOUR SOUND</span>
+                <h2>WHAT DO YOU VIBE ON?</h2>
+              </div>
+              <span class="genre-count" id="genreCount">0 / 5 SELECTED</span>
+            </div>
+            <p class="section-caption">
+              Your picks help describe your taste. You can change them anytime.
+            </p>
+            <div class="genre-options" id="genreOptions">
+              <button type="button" class="genre-chip" data-genre="OPM">OPM</button>
+              <button type="button" class="genre-chip" data-genre="Alternative Rock">
+                ALTERNATIVE ROCK
+              </button>
+              <button type="button" class="genre-chip" data-genre="Indie">INDIE</button>
+              <button type="button" class="genre-chip" data-genre="Pop">POP</button>
+              <button type="button" class="genre-chip" data-genre="R&B">R&amp;B</button>
+              <button type="button" class="genre-chip" data-genre="Hip-Hop">HIP-HOP</button>
+              <button type="button" class="genre-chip" data-genre="Jazz">JAZZ</button>
+              <button type="button" class="genre-chip" data-genre="Classical">CLASSICAL</button>
+              <button type="button" class="genre-chip" data-genre="Electronic">ELECTRONIC</button>
+              <button type="button" class="genre-chip" data-genre="Punk">PUNK</button>
+            </div>
+          </section>
+
+          <section class="profile-panel artists-panel">
+            <div class="profile-panel-heading">
+              <div>
+                <span class="eyebrow">YOUR CURRENT ROTATION</span>
+                <h2>YOUR TOP ARTISTS</h2>
+                <p class="section-caption">Artists are gathered from the songs you've selected.</p>
+              </div>
+              <span class="profile-symbol">♫</span>
+            </div>
+            <div class="artist-circles" id="profileArtists"></div>
+          </section>
+
+          <section class="profile-panel taste-panel">
+            <div class="profile-panel-heading">
+              <div>
+                <span class="eyebrow">YOUR TOP FIVE</span>
+                <h2>YOUR WHOLE VIBE.</h2>
+              </div>
+              <span class="profile-symbol">♫</span>
+            </div>
+            <p class="section-caption">Choose up to five songs that represent your taste.</p>
+            <div class="five-slots" id="fiveSlots"></div>
+            <div
+              class="taste-bars"
+              id="tasteBars"
+              aria-label="Genre breakdown of your top five"
+            ></div>
+            <div class="section-heading">
+              <h2>FIND YOUR NEXT FAVORITE</h2>
+            </div>
+            <div class="search-row profile-search">
+              <input
+                id="profileSongSearch"
+                type="search"
+                placeholder="Search by song or artist..."
+                aria-label="Search songs for your top five"
+              />
+              <span>⌕</span>
+            </div>
+            <div class="quick-picks" id="quickPicks"></div>
+          </section>
+
+          <section class="profile-panel settings-panel" id="profileSettings" hidden>
+            <div class="profile-panel-heading">
+              <div>
+                <span class="eyebrow">THEME SETTINGS</span>
+                <h2>SET YOUR AESTHETIC</h2>
+              </div>
+              <span class="profile-symbol">✦</span>
+            </div>
+            <div class="theme-options">
+              <button class="theme-card selected" data-theme="pink">
+                <span class="swatches"
+                  ><i style="background: #ffe5ec"></i><i style="background: #ff8fab"></i
+                  ><i style="background: #fb6f92"></i
+                ></span>
+                <strong>NEON NIGHT</strong>
+              </button>
+              <button class="theme-card" data-theme="violet">
+                <span class="swatches"
+                  ><i style="background: #1d0f33"></i><i style="background: #432679"></i
+                  ><i style="background: #c39bff"></i
+                ></span>
+                <strong>VELVET LILAC</strong>
+              </button>
+              <button class="theme-card" data-theme="blue">
+                <span class="swatches"
+                  ><i style="background: #031a3d"></i><i style="background: #0e4a8f"></i
+                  ><i style="background: #3ac5ff"></i
+                ></span>
+                <strong>DEEP TIDE</strong>
+              </button>
+              <button class="theme-card" data-theme="orange">
+                <span class="swatches"
+                  ><i style="background: #3a0707"></i><i style="background: #ff7a6b"></i
+                  ><i style="background: #fdf0d5"></i
+                ></span>
+                <strong>CRIMSON &amp; CREAM</strong>
+              </button>
+              <button class="theme-card" data-theme="mint">
+                <span class="swatches"
+                  ><i style="background: #0c1f1c"></i><i style="background: #2dd4a7"></i
+                  ><i style="background: #d9ff6b"></i
+                ></span>
+                <strong>ACID MINT</strong>
+              </button>
+              <button class="theme-card" data-theme="sunset">
+                <span class="swatches"
+                  ><i style="background: #2a0f2e"></i><i style="background: #ff6b4a"></i
+                  ><i style="background: #ffd166"></i
+                ></span>
+                <strong>SUNSET TAPE</strong>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-lyric">
+          <section class="game-header" aria-label="Game status">
+            <div class="game-top">
+              <span class="pill-outline" id="questionCount">01 / 05</span>
+              <span class="score-paper">ROUND: <b id="score">0</b> PTS</span>
+              <span class="streak">STREAK x<b id="streak">0</b></span>
+            </div>
+            <h1 class="game-title" id="gameTitle">LYRIC ATTACK</h1>
+            <p class="subtitle" id="gameSubtitle">PICK A MODE. FIVE QUESTIONS PER ROUND.</p>
+          </section>
+
+          <div class="mode-tabs" role="tablist" aria-label="Game mode">
+            <button class="mode-tab active" role="tab" aria-selected="true" data-mode="cover">
+              <b>01</b> NAME THAT COVER
+            </button>
+            <button class="mode-tab" role="tab" aria-selected="false" data-mode="artist">
+              <b>02</b> WHO SINGS IT?
+            </button>
+            <button class="mode-tab" role="tab" aria-selected="false" data-mode="lyric">
+              <b>03</b> FILL IN THE BLANK
+            </button>
+          </div>
+
+          <section class="game-arena" aria-label="Game">
+            <div class="timer-bar" aria-hidden="true"><span id="timerFill"></span></div>
+            <div class="timer-text" id="timerText" aria-hidden="true"></div>
+
+            <div class="lyric-paper" id="gamePaper">
+              <div class="paper-tape" id="paperTape">✦ &nbsp; LYRIC ATTACK &nbsp; ✦</div>
+              <img class="game-cover" id="gameCover" alt="" hidden />
+              <p id="lyricPrompt">Loading…</p>
+              <small id="lyricCredit"></small>
+            </div>
+
+            <div class="choice-grid" id="choiceGrid" hidden></div>
+
+            <form id="lyricForm" class="answer-row" hidden>
+              <input
+                id="lyricAnswer"
+                autocomplete="off"
+                placeholder="Type your answer here..."
+                aria-label="Your answer"
+              />
+              <button class="btn lime" type="submit">SUBMIT ANSWER</button>
+            </form>
+
+            <div class="game-bottom">
+              <span id="gameFeedback" role="status" aria-live="polite"
+                >PICK AN ANSWER TO PLAY.</span
+              >
+              <button class="hint-btn" id="hintBtn" type="button">GET A HINT (−3 PTS)</button>
+              <button class="btn ghost" id="nextQuestion" type="button" hidden>
+                NEXT QUESTION
+              </button>
+            </div>
+          </section>
+
+          <section class="game-footer" aria-label="Game statistics">
+            <div class="game-stats">
+              <div><small>YOUR BEST ROUND</small><strong id="bestRound">0</strong></div>
+              <div><small>BEST STREAK</small><strong id="bestRoundStreak">0</strong></div>
+              <div><small>QUESTIONS ANSWERED</small><strong id="questionsAnswered">0</strong></div>
+              <div><small>ALL-TIME SCORE</small><strong id="allTimeScore">0</strong></div>
+            </div>
+            <button class="btn ghost restart-btn" id="restartGame" type="button">
+              RESTART ROUND ↻
+            </button>
+          </section>
+        </section>
+
+        <section class="page auth-page" id="page-auth">
+          <div class="auth-wrap">
+            <section class="auth-art" aria-hidden="true">
+              <span class="eyebrow">V!BE ACCESS</span>
+              <div class="auth-record"><span>V!</span></div>
+              <h2>YOUR SOUND.<br />YOUR SPACE.</h2>
+              <p>Sign in to keep your profile and music on this browser.</p>
+            </section>
+
+            <section class="auth-card" aria-label="Account access">
+              <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-auth-tab="login">LOG IN</button>
+                <button type="button" class="auth-tab" data-auth-tab="signup">SIGN UP</button>
+              </div>
+
+              <form id="loginForm" class="auth-form">
+                <h1>WELCOME BACK</h1>
+                <label for="loginEmail">EMAIL ADDRESS</label>
+                <input
+                  id="loginEmail"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="you@example.com"
+                />
+                <label for="loginPassword">PASSWORD</label>
+                <input
+                  id="loginPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  placeholder="Enter your password"
+                />
+                <button class="btn pink auth-submit" type="submit">LOG IN</button>
+                <p class="auth-switch">
+                  New to V!BE?
+                  <button type="button" data-auth-tab="signup">Create an account</button>
+                </p>
+              </form>
+
+              <form id="signupForm" class="auth-form" hidden>
+                <h1>JOIN THE V!BE</h1>
+                <label for="signupName">DISPLAY NAME</label>
+                <input
+                  id="signupName"
+                  type="text"
+                  maxlength="30"
+                  autocomplete="name"
+                  required
+                  placeholder="Your name"
+                />
+                <label for="signupEmail">EMAIL ADDRESS</label>
+                <input
+                  id="signupEmail"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="you@example.com"
+                />
+                <label for="signupPassword">PASSWORD</label>
+                <input
+                  id="signupPassword"
+                  type="password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                  placeholder="At least 6 characters"
+                />
+                <label for="signupConfirm">CONFIRM PASSWORD</label>
+                <input
+                  id="signupConfirm"
+                  type="password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                  placeholder="Enter it again"
+                />
+                <button class="btn pink auth-submit" type="submit">CREATE ACCOUNT</button>
+                <p class="auth-switch">
+                  Already have an account?
+                  <button type="button" data-auth-tab="login">Log in</button>
+                </p>
+              </form>
+
+              <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-about">
+          <section class="about-header">
+            <br />
+            <div class="eyebrow">ABOUT THIS LITTLE CORNER OF THE INTERNET</div>
+            <h1 class="cutout-title">YOUR NICHE<br /><em>PERSONAL</em><br />SOUND SYSTEM</h1>
+          </section>
+
+          <section class="about-stamp" aria-label="Edition stamp">
+            VER. 03<br />EST. 2026<br />MADE FOR MUSIC PEOPLE
+          </section>
+
+          <section class="about-copy">
+            <p>
+              V!BE is your personal music sound system. An AD free record shop, lyric challenge, and
+              a place for the songs that stay with you.
+            </p>
+            <p>
+              Dig through the tracks, build your top five, test your memory, and make the whole
+              place feel like yours.
+            </p>
+            <strong>LOOP YOUR TOP FIVE AND LOCK IN.</strong>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <section
+      class="now-playing-view"
+      id="nowPlayingView"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Now playing"
+    >
+      <button class="now-close" id="closeNowPlaying" aria-label="Close now playing">×</button>
+      <div class="now-playing-layout">
+        <div class="now-art-column">
+          <span class="eyebrow">NOW SPINNING</span>
+          <div class="now-record">
+            <img src="assets/vinyl-disc.png" alt="" class="now-vinyl" /><img
+              id="nowCover"
+              class="now-cover"
+              src="assets/raining-in-manila.jpg"
+              alt="Album artwork"
+            />
+          </div>
+          <h1 id="nowTitle">Choose a track</h1>
+          <p id="nowArtist">Your next favorite is one play away.</p>
+          <div class="now-seek">
+            <span id="nowElapsed">0:00</span>
+            <div
+              class="vp-seek"
+              id="nowSeek"
+              role="slider"
+              tabindex="0"
+              aria-label="Seek"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span class="vp-seek-fill"></span>
+            </div>
+            <span id="nowTotal">0:30</span>
+          </div>
+          <div class="now-controls">
+            <button class="vp-btn" data-ctl="shuffle" aria-label="Shuffle" title="Shuffle (S)">
+              🔀
+            </button>
+            <button class="vp-btn" data-ctl="prev" aria-label="Previous">⏮</button>
+            <button class="vp-btn vp-play" data-ctl="play" aria-label="Play or pause">▶</button>
+            <button class="vp-btn" data-ctl="next" aria-label="Next">⏭</button>
+            <button class="vp-btn" data-ctl="repeat" aria-label="Repeat" title="Repeat (R)">
+              🔁
+            </button>
+          </div>
+          <button id="nowLike" class="now-like" aria-label="Like this song">
+            ♡ SAVE TO LIKED SONGS
+          </button>
+        </div>
+        <div class="lyrics-column">
+          <span class="eyebrow" id="nowPanelEyebrow">UP NEXT</span>
+          <h2 id="nowPanelTitle">KEEP IT SPINNING</h2>
+          <p class="lyrics-note" id="nowSource">Pick a track to start.</p>
+          <div class="lyrics-scroll" id="nowLyrics"></div>
+          <button class="btn lime" data-go="lyric">PLAY LYRIC ATTACK ↗</button>
+        </div>
+      </div>
+    </section>
+    <section
+      class="track-detail-modal"
+      id="trackDetailModal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Track details"
+    >
+      <button class="detail-close" id="closeTrackDetail" aria-label="Close track details">×</button>
+      <div id="trackDetailContent"></div>
+    </section>
+
+    <footer class="vp-player" id="vpPlayer" aria-label="Music player">
+      <div
+        class="vp-seek-top"
+        id="playerSeek"
+        role="slider"
+        tabindex="0"
+        aria-label="Seek"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span class="vp-seek-fill" id="progressFill"></span>
+      </div>
+      <div class="vp-track">
+        <button
+          class="vp-cover"
+          id="playerCover"
+          aria-label="Open now playing"
+          title="Open now playing"
+        ></button>
+        <div class="vp-meta">
+          <button class="vp-title" id="playerTitle" title="Open now playing">
+            NOTHING SELECTED
+          </button>
+          <small id="playerArtist">Choose a track from the crates</small>
+        </div>
+        <button
+          class="vp-btn vp-like"
+          id="playerLike"
+          aria-label="Like current song"
+          title="Like (L)"
+        >
+          ♡
+        </button>
+      </div>
+      <div class="vp-center">
+        <div class="vp-controls">
+          <button
+            class="vp-btn vp-hide-sm"
+            data-ctl="shuffle"
+            id="shuffleBtn"
+            aria-label="Shuffle"
+            aria-pressed="false"
+            title="Shuffle (S)"
+          >
+            🔀
+          </button>
+          <button
+            class="vp-btn"
+            id="prevTrack"
+            data-ctl="prev"
+            aria-label="Previous track"
+            title="Previous (Shift+←)"
+          >
+            ⏮
+          </button>
+          <button
+            class="vp-btn vp-play play-button"
+            id="playPause"
+            data-ctl="play"
+            aria-label="Play or pause"
+            title="Play / pause (Space)"
+          >
+            ▶
+          </button>
+          <button
+            class="vp-btn"
+            id="nextTrack"
+            data-ctl="next"
+            aria-label="Next track"
+            title="Next (Shift+→)"
+          >
+            ⏭
+          </button>
+          <button
+            class="vp-btn vp-hide-sm"
+            data-ctl="repeat"
+            id="repeatBtn"
+            aria-label="Repeat"
+            aria-pressed="false"
+            title="Repeat (R)"
+          >
+            🔁
+          </button>
+        </div>
+        <div class="vp-time vp-hide-sm">
+          <span id="timeElapsed">0:00</span>
+          <div
+            class="vp-seek"
+            id="barSeek"
+            role="slider"
+            tabindex="0"
+            aria-label="Seek"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span class="vp-seek-fill" id="barFill"></span>
+          </div>
+          <span id="timeTotal">0:00</span>
+        </div>
+      </div>
+      <div class="vp-right">
+        <span class="vp-badge" id="sourceBadge" title="Where the sound is coming from">IDLE</span>
+        <button class="vp-btn" id="muteBtn" aria-label="Mute" title="Mute (M)">🔊</button>
+        <input
+          class="vp-volume"
+          id="volume"
+          type="range"
+          min="0"
+          max="100"
+          value="80"
+          aria-label="Volume"
+        />
+        <button class="vp-btn" id="queueBtn" aria-label="Open queue" title="Queue (Q)">
+          ≡<b class="vp-qcount" id="queueCount" hidden>0</b>
+        </button>
+      </div>
+    </footer>
+
+    <aside class="queue-drawer" id="queueDrawer" aria-hidden="true" aria-label="Play queue">
+      <div class="queue-head">
+        <div>
+          <span class="eyebrow">PLAY QUEUE</span>
+          <h2>UP NEXT</h2>
+        </div>
+        <button class="detail-close queue-close" id="closeQueue" aria-label="Close queue">×</button>
+      </div>
+      <div class="queue-body" id="queueBody"></div>
+    </aside>
+    <div class="queue-scrim" id="queueScrim"></div>
+
+    <div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
+    <div class="vp-dialog-backdrop" id="vpDialogHost"></div>
+
+    <script src="script.js"></script>
+    <script src="extra-script.js"></script>
+    <script src="karaoke.js"></script>
+  </body>
+</html>
